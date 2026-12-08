@@ -1,15 +1,36 @@
 # `verified-optical-tracer`
 
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-blue?style=flat-square)](.github/workflows/ci.yml)
+[![CI](https://github.com/OpticChat/verified-optical-tracer/actions/workflows/ci.yml/badge.svg)](https://github.com/OpticChat/verified-optical-tracer/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean%204-0%20sorry-2ea44f?style=flat-square)](lean/VerifiedOptics/MediumState.lean)
 [![Proptest](https://img.shields.io/badge/proptest-9%20properties%20%C3%97%2010k-blue?style=flat-square)](rust/tests/property_tests.rs)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-lightgrey?style=flat-square)](#license)
 
-> **A small FP64 CPU reference ("golden oracle") for non-sequential optical ray tracing through triangle-mesh assemblies, with Lean 4-checked medium-stack invariants and property-based tests.**
-> **非序列光学追迹的 FP64 CPU 参考内核（真值标尺）：三角网格装配体 + Lean 4 介质栈不变量证明 + 属性测试。**
+> **Putting viral AI verification rules to work on industrial physics:** a small FP64 CPU reference ("golden oracle") for non-sequential optical ray tracing through triangle-mesh assemblies, with Lean 4-checked medium-stack invariants and property-based tests.
+> **在工业级物理仿真中实测爆火的 AI 开发验证规则：** 非序列光学追迹的 FP64 CPU 参考内核（真值标尺），结合三角网格装配体、Lean 4 介质栈不变量证明与属性测试。
 >
 > *A minimal worked example of an approach — fixed ε → ULP offset → a CPU oracle locked by proofs + property tests (this repo) → GPU/FP32 work checked against it — not a production tracer.*
 > *论证路径的最小样例：固定 ε → ULP 偏移 → 用证明 + 属性测试锁定 CPU 真值标尺（本仓库）→ 在标尺约束下做 GPU / FP32 优化。不是生产级追迹器。*
+
+---
+
+## Motivation: Testing Viral AI Verification Rules on Industrial Physics / 缘起：在工业物理上实测爆火的 AI 验证规则
+
+**English.** This repository is a live field test of Lauren Tan's ([`@poteto`](https://x.com/poteto)) viral AI coding agent rules — specifically the "delusional prompt" workflow:
+- *"find all implicit invariants, formally prove them or find counterexamples"*
+- *"turn every bug we've ever fixed into a property test"*
+
+The most common skepticism in the replies was: *"Great for web apps, but does this workflow hold up on precision-critical industrial physics?"* We picked a notoriously silent failure mode in industrial optics — **sharp-corner light leaks and missed Total Internal Reflection (TIR) in non-sequential multi-medium STL ray tracing** — and wired the entire AI-assisted verification loop end-to-end:
+
+| AI Verification Rule | How It Lands in This Repo | Evidence |
+| :--- | :--- | :--- |
+| **Formally prove implicit invariants** | Priority `MediumStack` bookkeeping in Lean 4 | [`MediumState.lean`](lean/VerifiedOptics/MediumState.lean) — 16 theorems/lemmas, **0 `sorry`**, standard axioms only |
+| **Turn bugs & edge cases into property tests** | 9 `proptest` suites + geometric midpoint IOR oracle | [`property_tests.rs`](rust/tests/property_tests.rs) — **90k cases in CI** (stressed to **900k**), live-caught 2 subtle float bugs, seeds locked in [`property_tests.proptest-regressions`](rust/tests/property_tests.proptest-regressions) |
+
+**中文.** 本仓库是对前 Meta React 核心工程师 Lauren Tan（[`@poteto`](https://x.com/poteto) / 土豆姐）近期刷屏的 AI Coding Agent 开发规则的一次工业级实测——核心聚焦其中两条“带点妄想”的验证法则：
+- **把所有隐含不变量找出来，要么形式化证明，要么找出反例** → 用 Lean 4 证明优先级介质栈的 16 条定理与引理（0 `sorry`）；
+- **把修过的每个 Bug 与边界都变成属性测试** → 用 Rust FP64 + 9 套属性测试（CI 默认 9 万例、本地加压 90 万次全绿）+ 几何中点真值裁判，开发期真实逼出多个肉眼难以发现的浮点与共面深坑，并将所有反例种子永久锁进 CI 回归。
+
+以此直接回应社区最大的质疑：**这套 AI 工程验证范式不只是 Web 业务代码的玩具，在高精度工业物理底层同样跑得通。**
 
 ---
 
