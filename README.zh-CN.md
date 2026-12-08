@@ -1,6 +1,6 @@
 # `verified-optical-tracer`
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 · **官网深度解读：** [中文长文](https://optic.chat/blog/verified-optical-tracer.html) / [English Write-Up](https://optic.chat/en/blog/verified-optical-tracer.html)
 
 [![CI](https://github.com/OpticChat/verified-optical-tracer/actions/workflows/ci.yml/badge.svg)](https://github.com/OpticChat/verified-optical-tracer/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean%204-0%20sorry-2ea44f?style=flat-square)](lean/VerifiedOptics/MediumState.lean)
