@@ -11,26 +11,31 @@
 > *A minimal worked example of an approach — fixed ε → ULP offset → a CPU oracle locked by proofs + property tests (this repo) → GPU/FP32 work checked against it — not a production tracer.*
 > *论证路径的最小样例：固定 ε → ULP 偏移 → 用证明 + 属性测试锁定 CPU 真值标尺（本仓库）→ 在标尺约束下做 GPU / FP32 优化。不是生产级追迹器。*
 
+![3-Medium Cemented Splice: Verified Kernel vs Fixed-ε Baseline](artifacts/three_failure_cases_en.png)
+
 ---
 
-## Motivation: Testing Viral AI Verification Rules on Industrial Physics / 缘起：在工业物理上实测爆火的 AI 验证规则
+## Motivation: Testing Viral AI Coding Rules on Industrial Physics / 缘起：在工业物理上实测爆火的 AI 开发规则
 
-**English.** This repository is a live field test of Lauren Tan's ([`@poteto`](https://x.com/poteto)) viral AI coding agent rules — specifically the "delusional prompt" workflow:
+**English.** This repository is a live field test of Lauren Tan's ([`@poteto`](https://x.com/poteto)) viral AI coding agent rules — specifically the *"delusional prompt"* verification workflow:
 - *"find all implicit invariants, formally prove them or find counterexamples"*
 - *"turn every bug we've ever fixed into a property test"*
 
-The most common skepticism in the replies was: *"Great for web apps, but does this workflow hold up on precision-critical industrial physics?"* We picked a notoriously silent failure mode in industrial optics — **sharp-corner light leaks and missed Total Internal Reflection (TIR) in non-sequential multi-medium STL ray tracing** — and wired the entire AI-assisted verification loop end-to-end:
+The most common skepticism in the replies was: *"Great for web apps, but does AI-assisted coding hold up on precision-critical industrial physics?"* We picked a notoriously silent failure mode in industrial optics — **sharp-corner light leaks and missed Total Internal Reflection (TIR) in non-sequential multi-medium STL ray tracing** — and ran the full AI verification loop end-to-end:
 
 | AI Verification Rule | How It Lands in This Repo | Evidence |
 | :--- | :--- | :--- |
 | **Formally prove implicit invariants** | Priority `MediumStack` bookkeeping in Lean 4 | [`MediumState.lean`](lean/VerifiedOptics/MediumState.lean) — 16 theorems/lemmas, **0 `sorry`**, standard axioms only |
-| **Turn bugs & edge cases into property tests** | 9 `proptest` suites + geometric midpoint IOR oracle | [`property_tests.rs`](rust/tests/property_tests.rs) — **90k cases in CI** (stressed to **900k**), live-caught 2 subtle float bugs, seeds locked in [`property_tests.proptest-regressions`](rust/tests/property_tests.proptest-regressions) |
+| **Turn bugs & edge cases into property tests** | 9 `proptest` suites + geometric midpoint IOR oracle | [`property_tests.rs`](rust/tests/property_tests.rs) — **90k cases in CI** (stressed to **900k**), seeds locked in [`property_tests.proptest-regressions`](rust/tests/property_tests.proptest-regressions) |
+| **AI agent self-correction via counterexamples** | First draft had a 25% shared-face stack bug + 2 float edge cases; proofs & property tests caught all 3 live | See [§3. Bugs the checks caught](#3-bugs-the-checks-caught--检查手段抓到的真实-bug) |
+
+**The AI workflow takeaway:** the value isn't that an AI agent writes bug-free physics code on the first try — it didn't. The value is pairing the agent with **uncheatable mechanical oracles** (Lean 4's kernel + geometric midpoint property tests + dense 200k-ray audits) so every subtle flaw turns into a reproducible counterexample, gets fixed, and stays permanently locked in CI.
 
 **中文.** 本仓库是对前 Meta React 核心工程师 Lauren Tan（[`@poteto`](https://x.com/poteto) / 土豆姐）近期刷屏的 AI Coding Agent 开发规则的一次工业级实测——核心聚焦其中两条“带点妄想”的验证法则：
 - **把所有隐含不变量找出来，要么形式化证明，要么找出反例** → 用 Lean 4 证明优先级介质栈的 16 条定理与引理（0 `sorry`）；
-- **把修过的每个 Bug 与边界都变成属性测试** → 用 Rust FP64 + 9 套属性测试（CI 默认 9 万例、本地加压 90 万次全绿）+ 几何中点真值裁判，开发期真实逼出多个肉眼难以发现的浮点与共面深坑，并将所有反例种子永久锁进 CI 回归。
+- **把修过的每个 Bug 与边界都变成属性测试** → 用 Rust FP64 + 9 套属性测试（CI 默认 9 万例、本地加压 90 万次全绿）+ 几何中点真值裁判，开发期真实逼出 AI 初版代码里的 **3 个肉眼极难发现的深坑**（共享面 25% 栈错、顶点 ULP 推出相邻面、极小掠射角 `1/cos θ` 误差放大），并将所有反例种子永久锁进 CI 回归。
 
-以此直接回应社区最大的质疑：**这套 AI 工程验证范式不只是 Web 业务代码的玩具，在高精度工业物理底层同样跑得通。**
+以此直接回应社区最大的质疑：**AI 编程在工业物理里的威力，不在于“一次写对”，而在于把 AI 放进“形式化证明 + 属性测试真值裁判”的强约束闭环里——这套范式绝不只是 Web 玩具，在高精度工业底层同样跑得通。**
 
 ---
 
@@ -80,6 +85,10 @@ Three closed STL bodies that **share faces exactly** (no inset, no overlap): M1 
 - Rays where the baseline skips nothing agree with the kernel to **≤ 8.7e-19 m** — the baseline is not a strawman; it fails only where geometry is thinner than `ε` along the ray.
 - The dead zone shrinks with `ε` but never vanishes at a sharp vertex (the triangle's width goes to 0 at its apex).
 - The three-row figure picks its rays automatically (closest to a reference angle satisfying each condition); row ③ reproduces the classic failure: `ε` skips M3's exit face, the tracer keeps n = 1.25, sees 52.2° < 53.1° and refracts where the true medium (n = 1.85) would totally reflect.
+
+![3-Medium Cemented Splice Panorama & ε Sweep](artifacts/spliced_blocks_comparison.png)
+
+![The Argument Path for Leak-Free STL Ray Tracing: 5 Approaches](artifacts/industry_methods_table_en.png)
 
 ### 3. Bugs the checks caught / 检查手段抓到的真实 bug
 
