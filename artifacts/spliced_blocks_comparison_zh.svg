@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="glassA" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.09"/>
+    </linearGradient>
+    <linearGradient id="glassB" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="prismT" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0.12"/>
+    </linearGradient>
+    <radialGradient id="srcGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="leakGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clipP1"><rect x="44" y="108" width="965" height="374" rx="8"/></clipPath>
+    <clipPath id="clipP2"><rect x="44" y="524" width="965" height="374" rx="8"/></clipPath>
+  </defs>
+
+  <rect width="1440" height="940" fill="url(#bg)" rx="16"/>
+  <text x="44" y="46" fill="#f8fafc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="21" font-weight="700">三介质共面拼接（三个 STL 实体真实共面共边）：固定 ε 基线 vs 验证内核</text>
+  <text x="44" y="72" fill="#94a3b8" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13">41 条辐射光线 (-42° ~ +42°) · 介质1 n=1.52 · 三角介质3 n=1.25 (θc=53.1°) · 介质2 n=1.85 (θc=32.7°) · 两个求解器使用同一几何</text>
+  <rect x="44" y="108" width="965" height="374" fill="#0b1222" stroke="#7f1d1d" stroke-width="1.6" rx="8"/>
+  <text x="54" y="98" fill="#fca5a5" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13.2" font-weight="700">A. 基线：共形双侧面 + 状态折射率 + 固定 ε = 100 µm（沿光线推进，无场景特化代码）</text>
+  <rect x="707" y="80" width="300" height="24" fill="#450a0a" stroke="#ef4444" stroke-width="1" rx="12"/>
+  <text x="857" y="96" text-anchor="middle" fill="#fecaca" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.8" font-weight="700">跳面 10/41 · 穿出 3 · 漏判TIR 1</text>
+  <g clip-path="url(#clipP1)">
+    <polygon points="157.14,361.55 439.98,361.55 489.90,228.45 157.14,228.45" fill="url(#glassA)" stroke="#38bdf8" stroke-width="1.6"/>
+    <polygon points="539.81,361.55 822.66,361.55 822.66,228.45 489.90,228.45" fill="url(#glassB)" stroke="#818cf8" stroke-width="1.6"/>
+    <polygon points="439.98,361.55 539.81,361.55 489.90,228.45" fill="url(#prismT)" stroke="#fbbf24" stroke-width="2.2"/>
+    <circle cx="489.90" cy="228.45" r="4.6" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+    <circle cx="439.98" cy="361.55" r="4.2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+    <circle cx="539.81" cy="361.55" r="4.2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="298.56" y="218.45" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.6" font-weight="600">介质1 · 左块 A (n₁=1.52)</text>
+    <text x="681.23" y="218.45" text-anchor="middle" fill="#a5b4fc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.6" font-weight="600">介质2 · 右块 B (n₂=1.85)</text>
+    <text x="489.90" y="351.55" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="10.8" font-weight="700">介质3 (n₃=1.25)</text>
+    <text x="489.90" y="200.45" text-anchor="middle" fill="#fbbf24" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.0" font-weight="700">▼ P_top（1+3+2+空气）</text>
+    <text x="439.98" y="377.55" text-anchor="middle" fill="#fbbf24" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.6">▲ P_bl（1+3+空气）</text>
+    <text x="539.81" y="377.55" text-anchor="middle" fill="#fbbf24" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.6">▲ P_br（3+2+空气）</text>
+  </g>
+  <g clip-path="url(#clipP1)">
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,351.93 176.77,361.55 448.25,228.45 483.43,245.69 499.47,253.98 822.66,308.19 965.21,354.02"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,337.01 219.93,361.55 477.78,260.76 497.16,247.81 531.47,228.45 767.40,361.55 822.66,330.38 885.06,194.26"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,333.74 233.10,361.55 472.90,273.77 500.47,256.65 553.15,228.45 801.82,361.55 822.66,350.40 895.68,219.67"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,330.62 247.77,361.55 468.19,286.33 503.89,265.76 577.44,228.45 822.66,352.82 904.63,478.13"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,327.63 264.31,361.55 463.64,298.46 507.40,275.11 604.63,228.45 822.66,333.08 912.41,452.94"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,324.75 283.25,361.55 459.24,310.20 510.99,284.70 635.07,228.45 822.66,313.49 919.30,427.87"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,321.97 305.30,361.55 454.98,321.56 514.67,294.50 669.22,228.45 822.66,294.03 925.46,402.90"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,319.27 331.42,361.55 450.85,332.58 518.42,304.52 707.61,228.45 822.66,274.71 931.02,378.05"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,316.65 363.02,361.55 446.84,343.27 522.25,314.73 750.93,228.45 822.66,255.51 936.05,353.31"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,314.09 402.19,361.55 442.94,353.66 526.16,325.14 800.03,228.45 822.66,236.44 940.62,328.67"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,309.13 444.04,350.74 539.21,359.96 822.66,343.78 971.56,327.99"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,306.72 447.40,341.77 534.60,347.65 822.66,325.78 970.92,304.81"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,304.34 450.81,332.69 530.11,335.68 822.66,307.87 970.08,281.66"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,301.98 454.26,323.49 525.75,324.06 822.66,290.04 969.04,258.52"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,299.64 457.76,314.14 521.51,312.74 822.66,272.27 967.78,235.38"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,297.32 461.32,304.65 517.38,301.73 822.66,254.55 966.29,212.24"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,295.00 464.94,295.00 513.35,291.00 822.66,236.85 964.57,189.08"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,292.68 468.63,285.17 509.43,280.55 775.31,228.45 822.66,237.72 962.60,290.99"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,290.36 472.38,275.15 505.61,270.35 698.55,228.45 822.66,255.40 960.37,314.20"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,288.02 476.22,264.92 501.88,260.41 635.72,228.45 822.66,273.09 957.87,337.43"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,285.66 480.14,254.48 498.25,250.71 583.61,228.45 822.66,290.79 955.07,360.71"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,273.35 363.02,228.45 480.30,254.03 500.92,257.85 822.66,256.99 972.39,256.25"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,270.73 331.42,228.45 476.68,263.69 505.43,269.87 822.66,274.56 972.34,278.65"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,268.03 305.30,228.45 473.09,273.28 510.10,282.33 822.66,292.29 972.14,301.11"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,265.25 283.25,228.45 469.51,282.80 514.95,295.26 822.66,310.21 971.79,323.65"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,262.37 264.31,228.45 465.96,292.27 519.99,308.70 822.66,328.35 971.32,346.30"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,259.38 247.77,228.45 462.43,301.70 525.23,322.68 822.66,346.74 970.72,369.08"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,256.26 233.10,228.45 458.90,311.10 530.70,337.25 782.71,361.55 822.66,357.70 970.02,331.10"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,252.99 219.93,228.45 455.38,320.49 536.39,352.43 618.11,361.55 822.66,338.73 969.21,308.00"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,245.96 196.88,228.45 448.34,339.25 497.32,361.55 533.61,345.03 805.56,228.45 822.66,235.78 925.17,344.93"/>
+    <polyline fill="none" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1.05" stroke-linejoin="round" points="93.91,295.00 157.14,242.14 186.54,228.45 444.81,348.67 471.33,361.55 529.25,333.40 763.07,228.45 822.66,255.19 920.39,368.64"/>
+    <polyline fill="none" stroke="#f472b6" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,347.86 186.54,361.55 472.49,228.45 493.58,238.26 822.66,328.48 953.26,401.73"/>
+    <circle cx="472.49" cy="228.45" r="16" fill="url(#leakGlow)"/>
+    <circle cx="472.49" cy="228.45" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#ef4444" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,344.04 196.88,361.55 488.11,233.22 606.69,141.79"/>
+    <circle cx="488.11" cy="233.22" r="16" fill="url(#leakGlow)"/>
+    <circle cx="488.11" cy="233.22" r="3.6" fill="#ef4444" stroke="#ffffff" stroke-width="1.1"/>
+    <circle cx="488.11" cy="233.22" r="16" fill="url(#leakGlow)"/>
+    <circle cx="488.11" cy="233.22" r="3.6" fill="#ef4444" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#f97316" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,340.43 207.94,361.55 482.84,247.25 509.03,228.45 694.39,361.55 822.66,269.44 925.14,160.26"/>
+    <circle cx="482.84" cy="247.25" r="16" fill="url(#leakGlow)"/>
+    <circle cx="482.84" cy="247.25" r="3.6" fill="#f97316" stroke="#ffffff" stroke-width="1.1"/>
+    <circle cx="822.66" cy="269.44" r="16" fill="url(#leakGlow)"/>
+    <circle cx="822.66" cy="269.44" r="3.6" fill="#f97316" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#ef4444" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,311.59 440.71,359.60 589.27,378.39"/>
+    <circle cx="440.71" cy="359.60" r="16" fill="url(#leakGlow)"/>
+    <circle cx="440.71" cy="359.60" r="3.6" fill="#ef4444" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#f472b6" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,283.28 484.14,243.79 547.92,228.45 822.66,294.54 965.85,338.32"/>
+    <circle cx="484.14" cy="243.79" r="16" fill="url(#leakGlow)"/>
+    <circle cx="484.14" cy="243.79" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#f472b6" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,280.87 488.25,232.85 504.33,228.45 822.66,315.62 964.00,365.05"/>
+    <circle cx="488.25" cy="232.85" r="16" fill="url(#leakGlow)"/>
+    <circle cx="488.25" cy="232.85" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#f472b6" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,278.41 452.23,228.45 487.65,234.45 822.66,276.80 970.54,300.29"/>
+    <circle cx="487.65" cy="234.45" r="16" fill="url(#leakGlow)"/>
+    <circle cx="487.65" cy="234.45" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#f472b6" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,275.91 402.19,228.45 483.96,244.29 822.66,297.10 969.59,325.94"/>
+    <circle cx="483.96" cy="244.29" r="16" fill="url(#leakGlow)"/>
+    <circle cx="483.96" cy="244.29" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#f472b6" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,249.57 207.94,228.45 451.86,329.87 526.47,361.55 822.66,235.75 953.30,162.58"/>
+    <circle cx="526.47" cy="361.55" r="16" fill="url(#leakGlow)"/>
+    <circle cx="526.47" cy="361.55" r="3.6" fill="#f472b6" stroke="#ffffff" stroke-width="1.1"/>
+    <polyline fill="none" stroke="#ef4444" stroke-opacity="0.92" stroke-width="1.8" stroke-linejoin="round" points="93.91,295.00 157.14,238.07 176.77,228.45 441.27,358.13 574.30,426.86"/>
+    <circle cx="441.27" cy="358.13" r="16" fill="url(#leakGlow)"/>
+    <circle cx="441.27" cy="358.13" r="3.6" fill="#ef4444" stroke="#ffffff" stroke-width="1.1"/>
+    <circle cx="93.91" cy="295.00" r="13" fill="url(#srcGlow)"/>
+    <circle cx="93.91" cy="295.00" r="4.0" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="93.91" y="319.00" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="600">点光源</text>
+  </g>
+  <line x1="58.0" y1="464.0" x2="80.0" y2="464.0" stroke="#fbbf24" stroke-width="3"/>
+  <text x="86.0" y="468.0" fill="#cbd5e1" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11">未跳面（与内核重合）</text>
+  <line x1="227.0" y1="464.0" x2="249.0" y2="464.0" stroke="#f472b6" stroke-width="3"/>
+  <text x="255.0" y="468.0" fill="#cbd5e1" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11">跳过界面</text>
+  <line x1="327.0" y1="464.0" x2="349.0" y2="464.0" stroke="#ef4444" stroke-width="3"/>
+  <text x="355.0" y="468.0" fill="#cbd5e1" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11">ε 穿出玻璃</text>
+  <line x1="444.9" y1="464.0" x2="466.9" y2="464.0" stroke="#f97316" stroke-width="3"/>
+  <text x="472.9" y="468.0" fill="#cbd5e1" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11">误持 n 漏判 TIR</text>
+  <rect x="44" y="524" width="965" height="374" fill="#0b1222" stroke="#065f46" stroke-width="1.6" rx="8"/>
+  <text x="54" y="514" fill="#6ee7b7" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13.2" font-weight="700">B. 验证内核：优先级介质栈 + Woop 水密 + ULP 偏移 + 共位面合并</text>
+  <rect x="707" y="496" width="300" height="24" fill="#022c22" stroke="#10b981" stroke-width="1" rx="12"/>
+  <text x="857" y="512" text-anchor="middle" fill="#a7f3d0" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.8" font-weight="700">栈错误 0/41 · 密集 0/200001</text>
+  <g clip-path="url(#clipP2)">
+    <polygon points="157.14,777.55 439.98,777.55 489.90,644.45 157.14,644.45" fill="url(#glassA)" stroke="#38bdf8" stroke-width="1.6"/>
+    <polygon points="539.81,777.55 822.66,777.55 822.66,644.45 489.90,644.45" fill="url(#glassB)" stroke="#818cf8" stroke-width="1.6"/>
+    <polygon points="439.98,777.55 539.81,777.55 489.90,644.45" fill="url(#prismT)" stroke="#fbbf24" stroke-width="2.2"/>
+    <circle cx="489.90" cy="644.45" r="4.6" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+    <circle cx="439.98" cy="777.55" r="4.2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+    <circle cx="539.81" cy="777.55" r="4.2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="298.56" y="634.45" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.6" font-weight="600">介质1 · 左块 A (n₁=1.52)</text>
+    <text x="681.23" y="634.45" text-anchor="middle" fill="#a5b4fc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.6" font-weight="600">介质2 · 右块 B (n₂=1.85)</text>
+    <text x="489.90" y="767.55" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="10.8" font-weight="700">介质3 (n₃=1.25)</text>
+    <text x="489.90" y="616.45" text-anchor="middle" fill="#fbbf24" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.0" font-weight="700">▼ P_top（1+3+2+空气）</text>
+    <text x="439.98" y="793.55" text-anchor="middle" fill="#fbbf24" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.6">▲ P_bl（1+3+空气）</text>
+    <text x="539.81" y="793.55" text-anchor="middle" fill="#fbbf24" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.6">▲ P_br（3+2+空气）</text>
+  </g>
+  <g clip-path="url(#clipP2)">
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,767.93 176.77,777.55 448.25,644.45 483.43,661.69 499.47,669.98 822.66,724.19 965.21,770.02"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,763.86 186.54,777.55 472.49,644.45 487.31,651.35 493.64,654.42 822.66,705.22 966.31,747.49"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,760.04 196.88,777.55 488.11,649.22 490.88,647.08 495.10,644.45 708.09,777.55 822.66,705.95 852.14,559.14"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,756.43 207.94,777.55 482.84,663.25 493.96,655.27 512.18,644.45 736.25,777.55 822.66,726.23 871.71,584.75"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,753.01 219.93,777.55 477.78,676.76 497.16,663.81 531.47,644.45 767.40,777.55 822.66,746.38 885.06,610.26"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,749.74 233.10,777.55 472.90,689.77 500.47,672.65 553.15,644.45 801.82,777.55 822.66,766.40 895.68,635.67"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,746.62 247.77,777.55 468.19,702.33 503.89,681.76 577.44,644.45 822.66,768.82 904.63,894.13"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,743.63 264.31,777.55 463.64,714.46 507.40,691.11 604.63,644.45 822.66,749.08 912.41,868.94"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,740.75 283.25,777.55 459.24,726.20 510.99,700.70 635.07,644.45 822.66,729.49 919.30,843.87"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,737.97 305.30,777.55 454.98,737.56 514.67,710.50 669.22,644.45 822.66,710.03 925.46,818.90"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,735.27 331.42,777.55 450.85,748.58 518.42,720.52 707.61,644.45 822.66,690.71 931.02,794.05"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,732.65 363.02,777.55 446.84,759.27 522.25,730.73 750.93,644.45 822.66,671.51 936.05,769.31"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,730.09 402.19,777.55 442.94,769.66 526.16,741.14 800.03,644.45 822.66,652.44 940.62,744.67"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,727.59 440.71,775.60 456.13,777.55 536.02,767.45 822.66,708.71 961.69,653.10"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,725.13 444.04,766.74 539.21,775.96 822.66,759.78 971.56,743.99"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,722.72 447.40,757.77 534.60,763.65 822.66,741.78 970.92,720.81"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,720.34 450.81,748.69 530.11,751.68 822.66,723.87 970.08,697.66"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,717.98 454.26,739.49 525.75,740.06 822.66,706.04 969.04,674.52"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,715.64 457.76,730.14 521.51,728.74 822.66,688.27 967.78,651.38"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,713.32 461.32,720.65 517.38,717.73 822.66,670.55 966.29,628.24"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,711.00 464.94,711.00 513.35,707.00 822.66,652.85 964.57,605.08"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,708.68 468.63,701.17 509.43,696.55 775.31,644.45 822.66,653.72 962.60,706.99"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,706.36 472.38,691.15 505.61,686.35 698.55,644.45 822.66,671.40 960.37,730.20"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,704.02 476.22,680.92 501.88,676.41 635.72,644.45 822.66,689.09 957.87,753.43"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,701.66 480.14,670.48 498.25,666.71 583.61,644.45 822.66,706.79 955.07,776.71"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,699.28 484.14,659.79 494.70,657.25 539.91,644.45 822.66,724.53 951.98,800.02"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,696.87 488.25,648.85 491.24,648.03 502.95,644.45 822.66,742.30 948.55,823.37"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,694.41 452.23,644.45 487.65,650.45 492.37,651.04 663.15,644.45 822.66,650.61 972.01,661.30"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,691.91 402.19,644.45 483.96,660.29 496.57,662.25 822.66,655.58 972.29,649.91"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,689.35 363.02,644.45 480.30,670.03 500.92,673.85 822.66,672.99 972.39,672.25"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,686.73 331.42,644.45 476.68,679.69 505.43,685.87 822.66,690.56 972.34,694.65"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,684.03 305.30,644.45 473.09,689.28 510.10,698.33 822.66,708.29 972.14,717.11"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,681.25 283.25,644.45 469.51,698.80 514.95,711.26 822.66,726.21 971.79,739.65"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,678.37 264.31,644.45 465.96,708.27 519.99,724.70 822.66,744.35 971.32,762.30"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,675.38 247.77,644.45 462.43,717.70 525.23,738.68 822.66,762.74 970.72,785.08"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,672.26 233.10,644.45 458.90,727.10 530.70,753.25 782.71,777.55 822.66,773.70 970.02,747.10"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,668.99 219.93,644.45 455.38,736.49 536.39,768.43 618.11,777.55 822.66,754.73 969.21,724.00"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,665.57 207.94,644.45 451.86,745.87 526.47,777.55 537.98,772.66 822.66,656.40 929.67,551.66"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,661.96 196.88,644.45 448.34,755.25 497.32,777.55 533.61,761.03 805.56,644.45 822.66,651.78 925.17,760.93"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,658.14 186.54,644.45 444.81,764.67 471.33,777.55 529.25,749.40 763.07,644.45 822.66,671.19 920.39,784.64"/>
+    <polyline fill="none" stroke="#10b981" stroke-opacity="0.68" stroke-width="1.25" stroke-linejoin="round" points="93.91,711.00 157.14,654.07 176.77,644.45 441.27,774.13 447.90,777.55 524.89,737.77 723.90,644.45 822.66,690.76 915.33,808.37"/>
+    <circle cx="93.91" cy="711.00" r="13" fill="url(#srcGlow)"/>
+    <circle cx="93.91" cy="711.00" r="4.0" fill="#fef9c3" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="93.91" y="735.00" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="600">点光源</text>
+  </g>
+  <rect x="1034" y="108" width="366" height="790" fill="#0b1222" stroke="#1e293b" stroke-width="1.5" rx="10"/>
+  <text x="1054" y="140" fill="#f8fafc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="15.5" font-weight="700">固定 ε 的失效机理与死区</text>
+  <text x="1054" y="161" fill="#94a3b8" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11.8">三个实体共面共边，无内缩、无重叠</text>
+
+  <rect x="1054" y="178" width="326" height="226" fill="#0f172a" stroke="#7f1d1d" stroke-width="1.2" rx="8"/>
+  <text x="1068" y="199" fill="#fca5a5" font-family="Consolas, Microsoft YaHei, monospace" font-size="11.0" font-weight="700">1. 机理示意（非实测）：越过薄介质3</text>
+  <polygon points="1074,384 1146,384 1216,258 1074,258" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1.2"/>
+  <polygon points="1286,384 1358,384 1358,258 1216,258" fill="#818cf8" fill-opacity="0.16" stroke="#818cf8" stroke-width="1.2"/>
+  <polygon points="1146,384 1286,384 1216,258" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2.0"/>
+  <circle cx="1216" cy="258" r="4.5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="1140" y="246" text-anchor="middle" fill="#fde68a" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.6">空气 (n=1.0)</text>
+  <text x="1114" y="322" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.5">介质1 1.52</text>
+  <text x="1318" y="322" text-anchor="middle" fill="#a5b4fc" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.5">介质2 1.85</text>
+  <text x="1216" y="366" text-anchor="middle" fill="#fde68a" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.8">介质3 (1.25)</text>
+  <line x1="1084" y1="308" x2="1196" y2="294" stroke="#fbbf24" stroke-width="2.2"/>
+  <line x1="1196" y1="294" x2="1244" y2="258" stroke="#f97316" stroke-width="2.3" stroke-dasharray="4,3"/>
+  <line x1="1244" y1="258" x2="1272" y2="220" stroke="#f97316" stroke-width="2.3"/>
+  <circle cx="1196" cy="294" r="3.6" fill="#fbbf24"/>
+  <circle cx="1244" cy="258" r="4.2" fill="#f97316" stroke="#fff" stroke-width="1"/>
+  <text x="1306" y="228" text-anchor="middle" fill="#fed7aa" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.4" font-weight="700">ε 跳过右斜面</text>
+  <text x="1306" y="242" text-anchor="middle" fill="#fca5a5" font-family="Consolas, Microsoft YaHei, monospace" font-size="9.2">仍按 1.25 算 → 漏判 TIR</text>
+
+  <rect x="1054" y="420" width="326" height="222" fill="#0f172a" stroke="#065f46" stroke-width="1.2" rx="8"/>
+  <text x="1068" y="444" fill="#6ee7b7" font-family="Consolas, Microsoft YaHei, monospace" font-size="11.2" font-weight="700">2. ε 扫描（20001 条光线，同一几何）</text>
+  <text x="1068" y="474" fill="#e2e8f0" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.6" font-weight="400" xml:space="preserve">ε=1e-4  跳面 26.20% · 穿出 7.90% · TIR 2.33%</text>
+  <text x="1068" y="498" fill="#e2e8f0" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.6" font-weight="400" xml:space="preserve">ε=1e-5  跳面  2.51% · 穿出 0.70% · TIR 0.21%</text>
+  <text x="1068" y="522" fill="#e2e8f0" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.6" font-weight="400" xml:space="preserve">ε=1e-6  跳面  0.24% · 穿出 0.06% · TIR 0.02%</text>
+  <text x="1068" y="546" fill="#e2e8f0" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.6" font-weight="400" xml:space="preserve">ε=1e-7  跳面  0.02% · 穿出 0.00% · TIR 0.00%</text>
+  <text x="1068" y="570" fill="#e2e8f0" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.6" font-weight="400" xml:space="preserve">ε=1e-8  跳面  0.00% · 穿出 0.00% · TIR 0.00%</text>
+  <text x="1068" y="612" fill="#fde68a" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="11" font-weight="700" xml:space="preserve">死区随 ε 缩小，但锐角顶点处任何固定 ε 都有死区</text>
+  <rect x="1054" y="658" width="326" height="222" fill="#0f172a" stroke="#334155" stroke-width="1.2" rx="8"/>
+  <text x="1068" y="683" fill="#f8fafc" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="13.5" font-weight="700">实测（本图 41 条光线）</text>
+  <text x="1068" y="708" fill="#fca5a5" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12" font-weight="700">基线 ε = 100 µm：</text>
+  <text x="1074" y="728" fill="#fca5a5" font-family="Consolas, Microsoft YaHei, monospace" font-size="11" xml:space="preserve">• 跳过界面 : 10 / 41 (24.4%)</text>
+  <text x="1074" y="746" fill="#fca5a5" font-family="Consolas, Microsoft YaHei, monospace" font-size="11" xml:space="preserve">• ε 穿出玻璃 : 3 / 41</text>
+  <text x="1074" y="764" fill="#fdba74" font-family="Consolas, Microsoft YaHei, monospace" font-size="11" xml:space="preserve">• 误持 n 漏判 TIR : 1 / 41</text>
+  <text x="1074" y="782" fill="#e2e8f0" font-family="Consolas, Microsoft YaHei, monospace" font-size="11" xml:space="preserve">• 未跳面光线与内核偏差 ≤ 8.7e-19 m</text>
+  <line x1="1068" y1="798" x2="1364" y2="798" stroke="#1e293b" stroke-width="1"/>
+  <text x="1068" y="820" fill="#6ee7b7" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif" font-size="12" font-weight="700">验证内核：</text>
+  <text x="1074" y="842" fill="#a7f3d0" font-family="Consolas, Microsoft YaHei, monospace" font-size="11" xml:space="preserve">• 介质栈错误 : 0 / 41</text>
+  <text x="1074" y="862" fill="#a7f3d0" font-family="Consolas, Microsoft YaHei, monospace" font-size="11" xml:space="preserve">• 密集扫描 : 0 / 200001</text>
+
+  <text x="44" y="922" fill="#64748b" font-family="Consolas, Microsoft YaHei, monospace" font-size="10.5">最小论证样例（非生产级追迹器）· 由 rust/examples/generate_splice_visual.rs 生成 · 基线与内核共享同一几何 · 基线不含场景特化分支</text>
+</svg>

@@ -1,0 +1,51 @@
+name: CI (Lean 4 Proofs + Rust Property Tests)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lean4-verify:
+    name: Lean 4 Formal Verification (0 sorry)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build & verify MediumState.lean
+        working-directory: lean
+        run: |
+          lake build 2>&1 | tee build.log
+          # Lean reports any use of sorry as a warning: fail the build on it
+          if grep -q "declaration uses 'sorry'" build.log; then
+            echo "Found sorry!"
+            exit 1
+          fi
+
+  rust-proptest:
+    name: Rust FP64 Kernel & Property Tests (9 x 10,000)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run release property tests (90,000 cases)
+        working-directory: rust
+        run: cargo test --release
+      - name: Run example generators (benchmark + figures)
+        working-directory: rust
+        run: |
+          cargo run --release --example generate_benchmark
+          cargo run --release --example generate_splice_visual
+          cargo run --release --example generate_three_cases_visual
+      - name: Validate all SVG artifacts are well-formed XML
+        run: |
+          python3 -c '
+          import glob, xml.etree.ElementTree as ET
+          for p in sorted(glob.glob("artifacts/*.svg")):
+              ET.parse(p)
+              print("VALID XML:", p)
+          '

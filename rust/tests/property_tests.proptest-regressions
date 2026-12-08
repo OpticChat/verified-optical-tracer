@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 8dd1fcf6a9e68dcf041b5ad19401b83774a530afd98e8c5a8798fec2215f5d37 # shrinks to scale_log = -1.9569523423664497, kind = 1, which = 2, cos_t = -0.7333504026903367, phi = 4.441157581648669
+cc e25c837a296e1d2294db2aa20face724f954b33b679bad6d73ea4a5d7e992136 # shrinks to scale_log = 0.0, kind = 0, which = 5, cos_t = 0.892592289867423, phi = 5.813984881761414
+cc f1240ac012b6c7997d027734d2d1500351bd65ed3641a7cbfc1821fd9b3f9da2 # shrinks to scale_log = 0.4331624340429235, kind = 1, which = 11, cos_t = 0.7705254874171822, phi = 3.3743631879427722

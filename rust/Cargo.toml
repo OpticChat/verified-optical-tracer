@@ -1,0 +1,13 @@
+[package]
+name = "verified-optical-tracer"
+version = "0.1.0"
+edition = "2021"
+description = "FP64 CPU reference kernel for non-sequential optical ray tracing through triangle-mesh assemblies, with Lean 4-checked medium-stack invariants and property-based tests."
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "verified_optical_tracer"
+path = "src/lib.rs"
+
+[dev-dependencies]
+proptest = "1"

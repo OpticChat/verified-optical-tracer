@@ -1,0 +1,13 @@
+# Rust build artifacts
+rust/target/
+
+# Lean 4 build artifacts
+lean/.lake/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
